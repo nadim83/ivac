@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/extension-zip.ts": {
+      "includeFiles": "public/assets/aistudio/*.{js,html,css}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/extension/ivac-multidesk-extension.zip",
+      "destination": "/api/extension-zip"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "IVAC MultiDesk",
+  "description": "Multi-applicant concurrent IVAC appointment queue, OTP relay, and browser multi-tab orchestrator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

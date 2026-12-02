@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IVAC Visa Kit</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="app">
+
+    <!-- ============ HEADER ============ -->
+    <header class="bar">
+        <div class="brand">
+            <img class="logo" src="icons/icon128.png" alt="IVAC Visa Kit" width="32" height="32">
+            <div class="brand-txt">
+                <span class="name">IVAC Visa <em>Kit</em></span>
+                <span class="ver" title="Version 19.1.0">PRO · v19.1.0</span>
+            </div>
+        </div>
+        <div class="conn">
+            <button class="textchip" id="cookieBtn" data-i18n-title="ckBtn" title="Cookie" aria-haspopup="dialog"><span class="ck-i" aria-hidden="true">🍪</span><span data-i18n="ckBtn">Cookie</span></button>
+            <div class="langsw" id="langSw" role="group" aria-label="Language">
+                <button data-lang="en" class="on">EN</button>
+                <button data-lang="bn">বাং</button>
+            </div>
+            <button class="pop themebtn" id="themeBtn" data-i18n-title="themeTitle" title="Light / dark">◐</button>
+            <span class="dot" id="connDot" title=""></span>
+            <button class="pop" id="panelBtn" data-i18n-title="detachTitle" title="Detach into a movable panel on the page">⤢</button>
+        </div>
+    </header>
+
+    <!-- ============ PROFILE BAR ============ -->
+    <div class="profbar">
+        <span class="prof-lead" data-i18n="profile">PROFILE</span>
+        <div class="prof-chips" id="profChips"></div>
+        <div class="prof-acts">
+            <button class="pmini" id="profRename" data-i18n-title="profRename" title="Rename this profile">✎</button>
+            <button class="pmini del" id="profDelete" data-i18n-title="profDelete" title="Delete this profile">🗑</button>
+            <button class="pmini add" id="profAdd" data-i18n-title="profAdd" title="Add a new profile">＋</button>
+        </div>
+        <b class="prof-name" id="profName" hidden>—</b>
+    </div>
+
+    <main class="panes">
+
+    <!-- ============ RUN ============ -->
+    <section class="pane active" id="pane-run">
+
+        <div class="alertbar" id="alertBar">
+            <span class="al-i" id="alertIcon">🔔</span>
+            <div class="al-txt">
+                <b id="alertTitle"></b>
+                <span id="alertMsg"></span>
+            </div>
+            <button class="al-x" id="alertClose" title="×">✕</button>
+        </div>
+
+        <div class="hero" id="hero">
+            <div class="hero-top">
+                <div class="hero-stage">
+                    <span class="hero-k" data-i18n="stageNow">Current step</span>
+                    <b id="stageName">—</b>
+                </div>
+                <span class="runpill" id="runPill">IDLE</span>
+            </div>
+            <div class="rail" id="rail">
+                <span class="seg" data-stage="signin"><i>1</i></span>
+                <span class="seg" data-stage="otp"><i>2</i></span>
+                <span class="seg" data-stage="notice"><i>3</i></span>
+                <span class="seg" data-stage="appointment"><i>4</i></span>
+                <span class="seg" data-stage="nextstep"><i>5</i></span>
+                <span class="seg" data-stage="proceed"><i>6</i></span>
+                <span class="seg" data-stage="upload"><i>7</i></span>
+                <span class="seg" data-stage="confirm"><i>8</i></span>
+                <span class="seg" data-stage="mission"><i>9</i></span>
+                <span class="seg" data-stage="slot"><i>10</i></span>
+                <span class="seg" data-stage="payment"><i>11</i></span>
+            </div>
+            <div class="rail-msg" id="stageMsg">Open appointment.ivacbd.com to begin.</div>
+        </div>
+
+        <div class="grid2">
+            <label class="fld">
+                <span data-i18n="phone">Phone</span>
+                <span class="eyewrap">
+                    <input type="tel" id="phone" placeholder="01XXXXXXXXX" autocomplete="off">
+                    <button type="button" class="eye" data-eye="phone" data-shown-type="tel" data-i18n-title="eyeTitle" title="Show / hide" aria-pressed="true"></button>
+                </span>
+            </label>
+            <label class="fld">
+                <span data-i18n="password">Password</span>
+                <span class="eyewrap">
+                    <input type="password" id="password" placeholder="••••••••" autocomplete="off">
+                    <button type="button" class="eye" data-eye="password" data-shown-type="text" data-i18n-title="eyeTitle" title="Show / hide" aria-pressed="false"></button>
+                </span>
+            </label>
+        </div>
+
+        <div class="otp-card">
+            <div class="otp-row">
+                <div class="otp-boxes" id="otpBoxes">
+                    <input class="otp" maxlength="1" inputmode="numeric" autocomplete="off">
+                    <input class="otp" maxlength="1" inputmode="numeric" autocomplete="off">
+                    <input class="otp" maxlength="1" inputmode="numeric" autocomplete="off">
+                    <input class="otp" maxlength="1" inputmode="numeric" autocomplete="off">
+                    <input class="otp" maxlength="1" inputmode="numeric" autocomplete="off">
+                    <input class="otp" maxlength="1" inputmode="numeric" autocomplete="off">
+                </div>
+                <button class="btn sm" id="otpSend" data-i18n="sendOtp">SEND OTP</button>
+            </div>
+            <div class="otp-hint" id="otpHint">OTP boxes unlock when the site asks for a code.</div>
+            <div class="otp-relay" id="otpRelayState"></div>
+        </div>
+
+        <div class="cta-main">
+            <button class="btn go big" id="startBtn">▶ START</button>
+            <div class="cta-sub">
+                <button class="btn pause" id="pauseBtn" disabled>❚❚ PAUSE</button>
+                <button class="btn halt" id="stopBtn" data-i18n="stop">■ STOP</button>
+            </div>
+        </div>
+
+        <button class="upstrip" id="upStrip" type="button">
+            <span class="ups-t" data-i18n="upTitle">Webfiles</span>
+            <span class="ups-chips" id="upChips"></span>
+            <span class="ups-count" id="upStripCount">0 / 0</span>
+        </button>
+
+        <div class="stats">
+            <div class="stat"><b id="stAttempts">0</b><span data-i18n="stAttempts">attempts</span></div>
+            <div class="stat"><b id="stCycle">0</b><span data-i18n="stCycle">cycle</span></div>
+            <div class="stat"><b id="stDates">0</b><span data-i18n="stDates">dates</span></div>
+            <div class="stat"><b id="stNext">—</b><span data-i18n="stNext">next in</span></div>
+        </div>
+
+        <div class="strip">
+            <div class="strip-row"><span data-i18n="trying">Trying</span><b id="rrDate">—</b></div>
+            <div class="strip-row"><span data-i18n="available">Available</span><b id="rrList" class="wrap">—</b></div>
+            <div class="strip-row"><span data-i18n="turnstile">Turnstile</span><b id="tsState" class="muted">no token</b></div>
+            <div class="strip-row"><span data-i18n="pace">Pace</span><b id="paceState" class="muted">—</b></div>
+        </div>
+
+        <div class="pay" id="payCard">
+            <div class="pay-head">
+                <span data-i18n="payGw">💳 Payment gateway</span>
+                <button class="btn xs" id="payOpen" data-i18n="payCopy" disabled title="Copy the payment link (does not open it)">COPY</button>
+            </div>
+            <input type="text" id="payUrl" readonly data-i18n-ph="payPh" placeholder="webview_url appears here on capture">
+        </div>
+
+        <div class="won" id="wonCard">
+            <span class="won-i">🤲</span>
+            <div>
+                <b data-i18n="alhamdulillah">Alhamdulillah</b>
+                <span id="wonText">Slot reserved.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SETTINGS (per profile) ============ -->
+    <section class="pane" id="pane-config">
+        <div class="sect" data-i18n="secBooking">Booking</div>
+        <div class="grid2">
+            <label class="fld">
+                <span data-i18n="mission">Mission</span>
+                <input list="missions" id="mission" placeholder="Dhaka">
+                <datalist id="missions">
+                    <option>Dhaka</option><option>Chittagong</option><option>Rajshahi</option>
+                    <option>Sylhet</option><option>Khulna</option>
+                </datalist>
+            </label>
+            <label class="fld">
+                <span data-i18n="center">IVAC center</span>
+                <input list="centers" id="center" placeholder="IVAC, Dhaka (JFP)">
+                <datalist id="centers"></datalist>
+            </label>
+        </div>
+        <button class="btn wide sm" id="loadCentersBtn" data-i18n="loadCenters">LOAD CENTERS FROM SESSION</button>
+
+        <div class="fld">
+            <span data-i18n="prefDates">Preferred dates — tried first, others still rotate</span>
+            <input type="hidden" id="prefDates">
+            <div class="dpick" id="dpick">
+                <div class="dp-field" id="dpField" role="button" tabindex="0" aria-expanded="false" aria-controls="dpPop">
+                    <span class="dp-chips" id="dpChips"></span>
+                    <span class="dp-count" id="dpCount">0 / 4</span>
+                    <span class="dp-ic"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M5 1a.75.75 0 0 1 .75.75V3h4.5V1.75a.75.75 0 0 1 1.5 0V3H13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h1.25V1.75A.75.75 0 0 1 5 1zM2.5 7v6c0 .28.22.5.5.5h10a.5.5 0 0 0 .5-.5V7h-11z"/></svg></span>
+                </div>
+                <div class="dp-pop" id="dpPop" hidden>
+                    <div class="dp-head">
+                        <button type="button" class="dp-nav" id="dpPrev" aria-label="Previous month">‹</button>
+                        <b id="dpMonth">—</b>
+                        <button type="button" class="dp-nav" id="dpNext" aria-label="Next month">›</button>
+                    </div>
+                    <div class="dp-dow" id="dpDow"></div>
+                    <div class="dp-grid" id="dpGrid"></div>
+                    <div class="dp-foot">
+                        <span class="dp-hint" id="dpHint"></span>
+                        <button type="button" class="btn xs" id="dpClear" data-i18n="dpClear">CLEAR</button>
+                        <button type="button" class="btn xs go" id="dpDone" data-i18n="dpDone">DONE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sect"><span data-i18n="secFiles">Webfiles</span> — <span class="prof-for" id="filesFor"></span></div>
+        <input type="file" id="pdfPrimary" accept="application/pdf" hidden>
+        <input type="file" id="pdfOthers" accept="application/pdf" multiple hidden>
+        <input type="file" id="pdfReplace" accept="application/pdf" hidden>
+        <div class="files slots" id="fileList"></div>
+        <div class="fwarn" id="fileWarn" role="alert"></div>
+        <div class="qbar">
+            <span id="queueInfo">queue empty</span>
+            <button class="btn xs" id="clearFiles" data-i18n="clearQueue">CLEAR QUEUE</button>
+        </div>
+
+        <div class="sect" data-i18n="secAuto">Automation</div>
+        <div class="toggles sw-list">
+            <label class="tg"><input type="checkbox" id="tSignin" checked><span data-i18n="tSignin">Auto sign-in</span></label>
+            <label class="tg"><input type="checkbox" id="tOtp" checked><span data-i18n="tOtp">Auto OTP fill</span></label>
+            <label class="tg"><input type="checkbox" id="tDismiss" checked><span data-i18n="tDismiss">Auto close popups</span></label>
+            <label class="tg"><input type="checkbox" id="tNav" checked><span data-i18n="tNav">Auto navigate</span></label>
+            <label class="tg"><input type="checkbox" id="tUpload" checked><span data-i18n="tUpload">Auto upload PDF</span></label>
+            <label class="tg"><input type="checkbox" id="tMission" checked><span data-i18n="tMission">Auto mission/center</span></label>
+            <label class="tg"><input type="checkbox" id="tSlot" checked><span data-i18n="tSlot">Auto slot rotation</span></label>
+            <label class="tg"><input type="checkbox" id="tApi"><span data-i18n="tApi">API mode (no UI clicks)</span></label>
+        </div>
+
+        <div class="sect" data-i18n="secPair">Phone OTP (pairing)</div>
+        <div class="otpcard">
+            <div class="otpcard-head">
+                <span data-i18n="otpRelayTitle">📲 Phone OTP auto-fill</span>
+                <label class="switch" title="Auto-fill the OTP from your paired phone">
+                    <input type="checkbox" id="otpRelayToggle"><span class="track"></span>
+                </label>
+            </div>
+            <p class="otpcard-note" data-i18n="otpRelayNote">Install the companion Android app and pair it with this client key.</p>
+            <div class="otp-kv">
+                <span data-i18n="clientKey">Client key</span>
+                <b id="otpPair">—</b>
+                <button class="pmini" id="otpPairCopy" title="Copy client key">⧉</button>
+                <button class="pmini" id="otpPairNew" title="Generate a new client key">↻</button>
+            </div>
+        </div>
+
+        <div class="sect" data-i18n="secPolite">Request pacing (advanced)</div>
+        <div class="grid3">
+            <label class="fld"><span data-i18n="rrGap">Gap (seconds)</span><input type="number" id="rrDelay" value="20" step="1" min="1"></label>
+            <label class="fld"><span data-i18n="rlGap">429 wait (seconds)</span><input type="number" id="rlDelay" value="25" step="1" min="1"></label>
+            <label class="fld"><span data-i18n="months">Months</span><input type="number" id="scanMonths" value="2" min="1" max="6"></label>
+        </div>
+        <div class="grid3">
+            <label class="fld"><span data-i18n="minGap">Min gap (seconds)</span><input type="number" id="minGap" value="8" step="1" min="5"></label>
+            <label class="fld"><span data-i18n="cdCount">Cool-down after</span><input type="number" id="cdCount" value="4" min="2" max="20"></label>
+            <label class="fld"><span data-i18n="cdMin">Cool-down min</span><input type="number" id="cdMin" value="3" min="1" max="30"></label>
+        </div>
+        <p class="note" data-i18n="politeNote">Pacing note.</p>
+
+        <div class="sect"><span data-i18n="secAlerts">Alerts</span> <small class="sect-sub" data-i18n="alertsAll">— same for every profile</small></div>
+        <div class="alertbox">
+            <div class="alertcfg">
+                <label class="fld tight">
+                    <span data-i18n="alertLang">Alert language</span>
+                    <select id="alertLang">
+                        <option value="bn">বাংলা</option>
+                        <option value="en">English</option>
+                        <option value="both">বাংলা + English</option>
+                    </select>
+                </label>
+                <label class="tg"><input type="checkbox" id="alertSound" checked><span data-i18n="alertSound">Sound</span></label>
+                <button class="btn xs" id="alertTest" data-i18n="alertTest">TEST</button>
+            </div>
+            <div class="soundcfg">
+                <div class="snd-vol">
+                    <span data-i18n="volume">Volume</span>
+                    <input type="range" id="alertVolume" min="10" max="100" step="5" value="90">
+                    <b id="alertVolumeVal">90%</b>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ MANUAL ============ -->
+    <section class="pane" id="pane-manual">
+        <p class="note mnote" data-i18n="manNote">Do one step yourself when the site is slow or the run skipped something.</p>
+
+        <div class="mgrid">
+            <button class="mbtn" id="mSignin" type="button">
+                <span class="mi">1</span>
+                <span class="mt"><b data-i18n="mSignin">Sign in</b><small data-i18n="mSigninSub">Fill phone + password and submit</small></span>
+            </button>
+            <div class="mbtn mbox">
+                <span class="mi">2</span>
+                <span class="mt"><b data-i18n="mOtp">OTP verify</b>
+                    <span class="motp"><input type="text" id="mOtpCode" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="______"><button class="btn sm go" id="mOtpBtn" type="button" data-i18n="mVerify">VERIFY</button></span>
+                </span>
+            </div>
+            <button class="mbtn" id="mUploadAll" type="button">
+                <span class="mi">3</span>
+                <span class="mt"><b data-i18n="mUpload">Upload all files</b><small data-i18n="mUploadSub">Primary first, then the others</small></span>
+            </button>
+            <button class="mbtn" id="mSlot" type="button">
+                <span class="mi">4</span>
+                <span class="mt"><b data-i18n="mSlot">Book slot</b><small data-i18n="mSlotSub">One try on the next available date</small></span>
+            </button>
+        </div>
+
+        <div class="upcard" id="upCard">
+            <div class="up-head">
+                <span class="up-t" data-i18n="upTitle">Webfiles</span>
+                <span class="up-count" id="upCount">0 / 0</span>
+                <span class="up-site" id="upSite"></span>
+            </div>
+            <div class="up-rows" id="upRows"></div>
+        </div>
+
+        <div class="sect" data-i18n="secTools">Tools</div>
+        <div class="tools">
+            <button class="btn xs" id="stageBtn" data-i18n="tDetect">DETECT STAGE</button>
+            <button class="btn xs" id="scanBtn" data-i18n="tScan">SCAN DATES</button>
+            <button class="btn xs" id="statusBtn" data-i18n="tStatus">STATUS</button>
+            <button class="btn xs" id="tokenBtn" data-i18n="tToken">FRESH TOKEN</button>
+            <button class="btn xs" id="closeBtn" data-i18n="tClose">CLOSE POPUPS</button>
+            <button class="btn xs danger" id="wipeBtn" data-i18n="tWipe">WIPE PROFILE</button>
+        </div>
+        <div class="mres" id="mResult"></div>
+    </section>
+
+    </main>
+
+    <!-- ============ BOTTOM TABS ============ -->
+    <nav class="tabs">
+        <button class="tab active" data-tab="run"><span class="ti">▶</span><span data-i18n="tabRun">RUN</span></button>
+        <button class="tab" data-tab="config"><span class="ti">⚙</span><span data-i18n="tabConfig">SETTINGS</span></button>
+        <button class="tab" data-tab="manual"><span class="ti">☝</span><span data-i18n="tabManual">MANUAL</span></button>
+    </nav>
+</div>
+
+<!-- ============ SESSION (cookie) MODAL ============ -->
+<div class="modal" id="cookieModal" role="dialog" aria-modal="true" aria-labelledby="ckmTitle" hidden>
+    <div class="modal-card">
+        <div class="modal-head">
+            <span class="modal-title" id="ckmTitle" data-i18n="ckmTitle">Cookie</span>
+            <button class="modal-x" id="cookieClose" title="Close">✕</button>
+        </div>
+        <p class="modal-note" data-i18n="ckmNote">Copy or paste your IVAC session.</p>
+        <div class="ckm-sect">
+            <div class="ckm-row">
+                <b data-i18n="ckmCopyH">Copy session</b>
+                <button class="btn sm" id="sessCopy" data-i18n="ckmCopy">COPY SESSION</button>
+            </div>
+            <textarea id="sessOut" class="ckm-area" readonly spellcheck="false" data-i18n-ph="ckmOutPh" placeholder="Your session string appears here after COPY."></textarea>
+        </div>
+        <div class="ckm-sect">
+            <div class="ckm-row">
+                <b data-i18n="ckmPasteH">Paste session</b>
+                <button class="btn sm go" id="sessPaste" data-i18n="ckmPaste">PASTE SESSION</button>
+            </div>
+            <textarea id="sessIn" class="ckm-area" spellcheck="false" data-i18n-ph="ckmInPh" placeholder="Paste a session string here, then press PASTE SESSION."></textarea>
+        </div>
+        <div class="ckm-msg" id="sessMsg"></div>
+    </div>
+</div>
+
+<!-- ============ IN-APP DIALOG (confirm / prompt) ============ -->
+<div class="modal" id="dlgModal" role="dialog" aria-modal="true" aria-labelledby="dlgMsg" hidden>
+    <div class="modal-card dlg-card">
+        <p class="dlg-msg" id="dlgMsg"></p>
+        <input type="text" id="dlgInput" autocomplete="off" spellcheck="false" hidden>
+        <div class="dlg-acts">
+            <button class="btn sm" id="dlgCancel" data-i18n="dlgCancel">CANCEL</button>
+            <button class="btn sm go" id="dlgOk" data-i18n="dlgOk">OK</button>
+        </div>
+    </div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
